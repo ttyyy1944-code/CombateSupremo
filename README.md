@@ -12,6 +12,7 @@ Añadir una pestaña creativa dedicada a un kit de combate con lanza, élitras y
 - [x] Configuración de compilación con Loom
 - [x] Workflow de GitHub Actions
 - [x] Kit de combate encantado en la pestaña creativa
+- [x] Armadura de netherita con trim Rib y material Redstone (patrón/material vanilla)
 - [ ] Validación dentro de Minecraft 1.21.11 (pendiente)
 - [ ] JAR de release probado (pendiente)
 
