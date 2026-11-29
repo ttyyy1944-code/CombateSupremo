@@ -3,6 +3,7 @@ package dev.sugar.combatesupremo;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -36,33 +37,33 @@ public final class CombateSupremo implements ModInitializer {
 
                     // Netherite spear: Lunge III plus the requested combat enchantments.
                     entries.accept(enchant(Items.NETHERITE_SPEAR, enchantments,
-                            Enchantments.LUNGE, 3,
-                            Enchantments.SHARPNESS, 5,
-                            Enchantments.FIRE_ASPECT, 2,
-                            Enchantments.KNOCKBACK, 2,
-                            Enchantments.LOOTING, 3,
-                            Enchantments.UNBREAKING, 3,
-                            Enchantments.MENDING, 1));
+                            e(Enchantments.LUNGE, 3),
+                            e(Enchantments.SHARPNESS, 5),
+                            e(Enchantments.FIRE_ASPECT, 2),
+                            e(Enchantments.KNOCKBACK, 2),
+                            e(Enchantments.LOOTING, 3),
+                            e(Enchantments.UNBREAKING, 3),
+                            e(Enchantments.MENDING, 1)));
 
                     // Full netherite armor set.
                     entries.accept(enchant(Items.NETHERITE_HELMET, enchantments,
-                            Enchantments.PROTECTION, 4,
-                            Enchantments.UNBREAKING, 3,
-                            Enchantments.MENDING, 1));
+                            e(Enchantments.PROTECTION, 4),
+                            e(Enchantments.UNBREAKING, 3),
+                            e(Enchantments.MENDING, 1)));
                     entries.accept(enchant(Items.NETHERITE_CHESTPLATE, enchantments,
                             Enchantments.PROTECTION, 4,
-                            Enchantments.UNBREAKING, 3,
-                            Enchantments.MENDING, 1));
+                            e(Enchantments.UNBREAKING, 3),
+                            e(Enchantments.MENDING, 1)));
                     entries.accept(enchant(Items.NETHERITE_LEGGINGS, enchantments,
                             Enchantments.PROTECTION, 4,
                             Enchantments.UNBREAKING, 3,
                             Enchantments.MENDING, 1));
                     entries.accept(enchant(Items.NETHERITE_BOOTS, enchantments,
-                            Enchantments.PROTECTION, 4,
-                            Enchantments.FEATHER_FALLING, 4,
-                            Enchantments.DEPTH_STRIDER, 3,
-                            Enchantments.UNBREAKING, 3,
-                            Enchantments.MENDING, 1));
+                            e(Enchantments.PROTECTION, 4),
+                            e(Enchantments.FEATHER_FALLING, 4),
+                            e(Enchantments.DEPTH_STRIDER, 3),
+                            e(Enchantments.UNBREAKING, 3),
+                            e(Enchantments.MENDING, 1)));
 
                     // Elytra keep the original Minecraft model and texture.
                     entries.accept(enchant(Items.ELYTRA, enchantments,
@@ -79,19 +80,22 @@ public final class CombateSupremo implements ModInitializer {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, COMBAT_TAB_KEY, combatTab);
     }
 
-    @SafeVarargs
+    private record EnchantSpec(ResourceKey<Enchantment> key, int level) {
+    }
+
+    private static EnchantSpec e(ResourceKey<Enchantment> key, int level) {
+        return new EnchantSpec(key, level);
+    }
+
     private static ItemStack enchant(
             Item item,
             HolderLookup.RegistryLookup<Enchantment> enchantments,
-            Object... enchantmentAndLevels
+            EnchantSpec... specs
     ) {
         ItemStack stack = new ItemStack(item);
-        for (int i = 0; i < enchantmentAndLevels.length; i += 2) {
-            @SuppressWarnings("unchecked")
-            ResourceKey<Enchantment> key = (ResourceKey<Enchantment>) enchantmentAndLevels[i];
-            int level = (Integer) enchantmentAndLevels[i + 1];
-            Holder<Enchantment> holder = enchantments.getOrThrow(key);
-            stack.enchant(holder, level);
+        for (EnchantSpec spec : specs) {
+            Holder<Enchantment> holder = enchantments.getOrThrow(spec.key());
+            stack.enchant(holder, spec.level());
         }
         return stack;
     }
