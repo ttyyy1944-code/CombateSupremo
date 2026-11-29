@@ -11,9 +11,9 @@ Añadir una pestaña creativa dedicada a un kit de combate con lanza, élitras y
 - [x] Estructura inicial de Fabric
 - [x] Configuración de compilación con Loom
 - [x] Workflow de GitHub Actions
-- [ ] Kit completo con encantamientos
-- [ ] Validación dentro de Minecraft 1.21.11
-- [ ] JAR de release probado
+- [x] Kit de combate encantado en la pestaña creativa
+- [ ] Validación dentro de Minecraft 1.21.11 (pendiente)
+- [ ] JAR de release probado (pendiente)
 
 El JAR no se considera listo hasta que una compilación real termine correctamente y el archivo se compruebe.
 
