@@ -8,20 +8,35 @@ Añadir una pestaña creativa dedicada a un kit de combate con lanza, élitras y
 
 ## Estado
 
-- [x] Repositorio y estructura inicial
-- [x] Configuración base de Fabric/Loom
-- [ ] Pestaña creativa y kit de objetos encantados
-- [ ] Validación en Minecraft 1.21.11
-- [ ] JAR de release
+- [x] Estructura inicial de Fabric
+- [x] Configuración de compilación con Loom
+- [x] Workflow de GitHub Actions
+- [ ] Kit completo con encantamientos
+- [ ] Validación dentro de Minecraft 1.21.11
+- [ ] JAR de release probado
 
-> El JAR solo se marcará como listo cuando una compilación real termine correctamente y el artefacto sea comprobado.
+El JAR no se considera listo hasta que una compilación real termine correctamente y el archivo se compruebe.
 
-## Compilar
+## Requisitos de compilación
 
-Requiere Java 21 y Gradle 8.14 o compatible con la versión de Loom configurada.
+- Java 21
+- Gradle 9.2.0 (la versión configurada en GitHub Actions)
+- Minecraft 1.21.11
+- Fabric Loader 0.18.1 o compatible
+- Fabric API 0.141.6+1.21.11
+
+El repositorio todavía no incluye Gradle Wrapper. En GitHub Actions se instala Gradle 9.2.0 automáticamente.
+
+## Compilar localmente
+
+Con Gradle 9.2.0 instalado:
 
 ```bash
-gradle build
+gradle --no-daemon build
 ```
 
-El JAR remapeado se genera en `build/libs/`.
+El JAR remapeado se genera en `build/libs/`. El archivo que no termina en `-sources.jar` es el mod que se instala en la carpeta `mods`.
+
+## Build automático
+
+Cada push a `main` inicia GitHub Actions. Cuando el job finalice correctamente, abre la pestaña **Actions**, entra al build y descarga el artefacto `CombateSupremo-<commit>`.
