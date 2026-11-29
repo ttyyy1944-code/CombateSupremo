@@ -3,14 +3,13 @@ package dev.sugar.combatesupremo;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -35,7 +34,6 @@ public final class CombateSupremo implements ModInitializer {
                     HolderLookup.RegistryLookup<Enchantment> enchantments =
                             context.lookup().lookupOrThrow(Registries.ENCHANTMENT);
 
-                    // Netherite spear: Lunge III plus the requested combat enchantments.
                     entries.accept(enchant(Items.NETHERITE_SPEAR, enchantments,
                             e(Enchantments.LUNGE, 3),
                             e(Enchantments.SHARPNESS, 5),
@@ -45,19 +43,18 @@ public final class CombateSupremo implements ModInitializer {
                             e(Enchantments.UNBREAKING, 3),
                             e(Enchantments.MENDING, 1)));
 
-                    // Full netherite armor set.
                     entries.accept(enchant(Items.NETHERITE_HELMET, enchantments,
                             e(Enchantments.PROTECTION, 4),
                             e(Enchantments.UNBREAKING, 3),
                             e(Enchantments.MENDING, 1)));
                     entries.accept(enchant(Items.NETHERITE_CHESTPLATE, enchantments,
-                            Enchantments.PROTECTION, 4,
+                            e(Enchantments.PROTECTION, 4),
                             e(Enchantments.UNBREAKING, 3),
                             e(Enchantments.MENDING, 1)));
                     entries.accept(enchant(Items.NETHERITE_LEGGINGS, enchantments,
-                            Enchantments.PROTECTION, 4,
-                            Enchantments.UNBREAKING, 3,
-                            Enchantments.MENDING, 1));
+                            e(Enchantments.PROTECTION, 4),
+                            e(Enchantments.UNBREAKING, 3),
+                            e(Enchantments.MENDING, 1)));
                     entries.accept(enchant(Items.NETHERITE_BOOTS, enchantments,
                             e(Enchantments.PROTECTION, 4),
                             e(Enchantments.FEATHER_FALLING, 4),
@@ -65,13 +62,12 @@ public final class CombateSupremo implements ModInitializer {
                             e(Enchantments.UNBREAKING, 3),
                             e(Enchantments.MENDING, 1)));
 
-                    // Elytra keep the original Minecraft model and texture.
+                    // Elytra retain the vanilla model and texture.
                     entries.accept(enchant(Items.ELYTRA, enchantments,
-                            Enchantments.UNBREAKING, 3,
-                            Enchantments.MENDING, 1));
+                            e(Enchantments.UNBREAKING, 3),
+                            e(Enchantments.MENDING, 1)));
 
-                    ItemStack rockets = new ItemStack(Items.FIREWORK_ROCKET, 64);
-                    entries.accept(rockets);
+                    entries.accept(new ItemStack(Items.FIREWORK_ROCKET, 64));
                     entries.accept(new ItemStack(Items.SHIELD));
                     entries.accept(new ItemStack(Items.TOTEM_OF_UNDYING));
                 })
