@@ -7,6 +7,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -16,6 +17,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.equipment.trim.ArmorTrim;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.item.equipment.trim.TrimPattern;
+import net.minecraft.world.item.equipment.trim.TrimMaterials;
+import net.minecraft.world.item.equipment.trim.TrimPatterns;
 
 public final class CombateSupremo implements ModInitializer {
     public static final String MOD_ID = "combatesupremo";
@@ -33,6 +39,10 @@ public final class CombateSupremo implements ModInitializer {
                 .displayItems((context, entries) -> {
                     HolderLookup.RegistryLookup<Enchantment> enchantments =
                             context.lookup().lookupOrThrow(Registries.ENCHANTMENT);
+                    HolderLookup.RegistryLookup<TrimMaterial> trimMaterials =
+                            context.lookup().lookupOrThrow(Registries.TRIM_MATERIAL);
+                    HolderLookup.RegistryLookup<TrimPattern> trimPatterns =
+                            context.lookup().lookupOrThrow(Registries.TRIM_PATTERN);
 
                     entries.accept(enchant(Items.NETHERITE_SPEAR, enchantments,
                             e(Enchantments.LUNGE, 3),
@@ -43,7 +53,7 @@ public final class CombateSupremo implements ModInitializer {
                             e(Enchantments.UNBREAKING, 3),
                             e(Enchantments.MENDING, 1)));
 
-                    entries.accept(enchant(Items.NETHERITE_HELMET, enchantments,
+                    entries.accept(trimArmor(enchant(Items.NETHERITE_HELMET, enchantments,
                             e(Enchantments.PROTECTION, 4),
                             e(Enchantments.UNBREAKING, 3),
                             e(Enchantments.MENDING, 1)));
@@ -74,6 +84,17 @@ public final class CombateSupremo implements ModInitializer {
                 .build();
 
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, COMBAT_TAB_KEY, combatTab);
+    }
+
+    private static ItemStack trimArmor(
+            ItemStack stack,
+            HolderLookup.RegistryLookup<TrimMaterial> trimMaterials,
+            HolderLookup.RegistryLookup<TrimPattern> trimPatterns
+    ) {
+        Holder<TrimMaterial> redstone = trimMaterials.getOrThrow(TrimMaterials.REDSTONE);
+        Holder<TrimPattern> rib = trimPatterns.getOrThrow(TrimPatterns.RIB);
+        stack.set(DataComponents.TRIM, new ArmorTrim(redstone, rib));
+        return stack;
     }
 
     private record EnchantSpec(ResourceKey<Enchantment> key, int level) {
