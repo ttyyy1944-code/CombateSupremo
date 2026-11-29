@@ -77,7 +77,8 @@ public final class CombateSupremo implements ModInitializer {
                             e(Enchantments.UNBREAKING, 3),
                             e(Enchantments.MENDING, 1)));
 
-                    entries.accept(new ItemStack(Items.FIREWORK_ROCKET, 64));
+                    // Creative tab entries must each be a single-item stack.
+                    entries.accept(new ItemStack(Items.FIREWORK_ROCKET));
                     entries.accept(new ItemStack(Items.SHIELD));
                     entries.accept(new ItemStack(Items.TOTEM_OF_UNDYING));
                 })
