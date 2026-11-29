@@ -19,8 +19,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
-import net.minecraft.world.item.equipment.trim.TrimPattern;
 import net.minecraft.world.item.equipment.trim.TrimMaterials;
+import net.minecraft.world.item.equipment.trim.TrimPattern;
 import net.minecraft.world.item.equipment.trim.TrimPatterns;
 
 public final class CombateSupremo implements ModInitializer {
@@ -56,21 +56,21 @@ public final class CombateSupremo implements ModInitializer {
                     entries.accept(trimArmor(enchant(Items.NETHERITE_HELMET, enchantments,
                             e(Enchantments.PROTECTION, 4),
                             e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)));
-                    entries.accept(enchant(Items.NETHERITE_CHESTPLATE, enchantments,
+                            e(Enchantments.MENDING, 1)), trimMaterials, trimPatterns));
+                    entries.accept(trimArmor(enchant(Items.NETHERITE_CHESTPLATE, enchantments,
                             e(Enchantments.PROTECTION, 4),
                             e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)));
-                    entries.accept(enchant(Items.NETHERITE_LEGGINGS, enchantments,
+                            e(Enchantments.MENDING, 1)), trimMaterials, trimPatterns));
+                    entries.accept(trimArmor(enchant(Items.NETHERITE_LEGGINGS, enchantments,
                             e(Enchantments.PROTECTION, 4),
                             e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)));
-                    entries.accept(enchant(Items.NETHERITE_BOOTS, enchantments,
+                            e(Enchantments.MENDING, 1)), trimMaterials, trimPatterns));
+                    entries.accept(trimArmor(enchant(Items.NETHERITE_BOOTS, enchantments,
                             e(Enchantments.PROTECTION, 4),
                             e(Enchantments.FEATHER_FALLING, 4),
                             e(Enchantments.DEPTH_STRIDER, 3),
                             e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)));
+                            e(Enchantments.MENDING, 1)), trimMaterials, trimPatterns));
 
                     // Elytra retain the vanilla model and texture.
                     entries.accept(enchant(Items.ELYTRA, enchantments,
