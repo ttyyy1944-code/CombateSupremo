@@ -23,11 +23,14 @@ jobs:
         with:
           gradle-version: '9.2.0'
       - name: Build and remap JAR
-        run: gradle --no-daemon build
-      - name: Upload mod JAR
+        run: gradle --no-daemon clean build
+      - name: Upload remapped mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: CombateSupremo-${{ github.sha }}
-          path: build/libs/*-*.jar
+          path: |
+            build/libs/CombateSupremo-*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-dev.jar
           if-no-files-found: error
           retention-days: 14
