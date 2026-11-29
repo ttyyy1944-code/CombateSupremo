@@ -106,6 +106,9 @@ public final class KitCommands {
         add(player, trimArmor(player, enchanted(player, Items.NETHERITE_BOOTS,
                 Enchantments.PROTECTION, 4, Enchantments.FEATHER_FALLING, 4,
                 Enchantments.DEPTH_STRIDER, 3, Enchantments.UNBREAKING, 3, Enchantments.MENDING, 1)));
+        // Materiales para que el jugador pueda volver a aplicar el adorno rojo Spire.
+        add(player, stack(Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE, 4));
+        add(player, stack(Items.REDSTONE, 4));
     }
 
 
