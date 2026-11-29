@@ -10,7 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +28,7 @@ public final class CombateSupremo implements ModInitializer {
 
     public static final ResourceKey<CreativeModeTab> COMBAT_TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
-            ResourceLocation.fromNamespaceAndPath(MOD_ID, "combat_kit")
+            Identifier.fromNamespaceAndPath(MOD_ID, "combat_kit")
     );
 
     @Override
@@ -38,11 +38,11 @@ public final class CombateSupremo implements ModInitializer {
                 .icon(() -> new ItemStack(Items.NETHERITE_SPEAR))
                 .displayItems((context, entries) -> {
                     HolderLookup.RegistryLookup<Enchantment> enchantments =
-                            context.lookup().lookupOrThrow(Registries.ENCHANTMENT);
+                            context.holders().lookupOrThrow(Registries.ENCHANTMENT);
                     HolderLookup.RegistryLookup<TrimMaterial> trimMaterials =
-                            context.lookup().lookupOrThrow(Registries.TRIM_MATERIAL);
+                            context.holders().lookupOrThrow(Registries.TRIM_MATERIAL);
                     HolderLookup.RegistryLookup<TrimPattern> trimPatterns =
-                            context.lookup().lookupOrThrow(Registries.TRIM_PATTERN);
+                            context.holders().lookupOrThrow(Registries.TRIM_PATTERN);
 
                     entries.accept(enchant(Items.NETHERITE_SPEAR, enchantments,
                             e(Enchantments.LUNGE, 3),
