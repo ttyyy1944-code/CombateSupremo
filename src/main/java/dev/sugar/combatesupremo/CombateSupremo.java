@@ -97,7 +97,7 @@ public final class CombateSupremo implements ModInitializer {
             HolderLookup.RegistryLookup<TrimPattern> trimPatterns
     ) {
         Holder<TrimMaterial> redstone = trimMaterials.getOrThrow(TrimMaterials.REDSTONE);
-        Holder<TrimPattern> rib = trimPatterns.getOrThrow(TrimPatterns.RIB);
+        Holder<TrimPattern> rib = trimPatterns.getOrThrow(TrimPatterns.SPIRE);
         stack.set(DataComponents.TRIM, new ArmorTrim(redstone, rib));
         return stack;
     }
