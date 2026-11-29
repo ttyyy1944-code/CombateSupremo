@@ -33,6 +33,7 @@ public final class CombateSupremo implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        KitCommands.register();
         CreativeModeTab combatTab = FabricItemGroup.builder()
                 .title(Component.translatable("itemGroup.combatesupremo.combat_kit"))
                 .icon(() -> new ItemStack(Items.NETHERITE_SPEAR))
@@ -79,7 +80,10 @@ public final class CombateSupremo implements ModInitializer {
 
                     // Creative tab entries must each be a single-item stack.
                     entries.accept(new ItemStack(Items.FIREWORK_ROCKET));
-                    entries.accept(new ItemStack(Items.SHIELD));
+                    entries.accept(enchant(Items.SHIELD, enchantments,
+                            e(Enchantments.UNBREAKING, 3),
+                            e(Enchantments.MENDING, 1)));
+                    entries.accept(new ItemStack(Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE));
                     entries.accept(new ItemStack(Items.TOTEM_OF_UNDYING));
                 })
                 .build();
