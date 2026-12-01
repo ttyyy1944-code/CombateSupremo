@@ -86,7 +86,7 @@ public final class CombateSupremoMainMenu extends Screen {
      * from render() caused the "Can only blur once per frame" crash.
      */
     @Override
-    protected void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         graphics.fill(0, 0, this.width, this.height, 0xFF101421);
     }
 
