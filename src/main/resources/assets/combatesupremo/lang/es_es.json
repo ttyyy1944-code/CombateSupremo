@@ -1,4 +1,6 @@
 {
   "itemGroup.combatesupremo.combat_kit": "Combate Supremo",
-  "item.combatesupremo.impulse_hook": "Gancho Impulsor"
+  "item.combatesupremo.impulse_hook": "Gancho Impulsor",
+  "itemGroup.combatesupremo.armors": "Armaduras Combate Supremo",
+  "itemGroup.combatesupremo.items_weapons": "Objetos y Armas"
 }
