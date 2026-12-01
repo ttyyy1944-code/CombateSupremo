@@ -39,9 +39,11 @@ public final class CombateSupremo implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        Identifier hookId = Identifier.fromNamespaceAndPath(MOD_ID, "impulse_hook");
+        ResourceKey<Item> hookKey = ResourceKey.create(Registries.ITEM, hookId);
         IMPULSE_HOOK = Registry.register(BuiltInRegistries.ITEM,
-                Identifier.fromNamespaceAndPath(MOD_ID, "impulse_hook"),
-                new HookBoostItem(new Item.Properties().stacksTo(1)));
+                hookId,
+                new HookBoostItem(new Item.Properties().setId(hookKey).stacksTo(1)));
         KitCommands.register();
 
         CreativeModeTab armorsTab = FabricItemGroup.builder()
