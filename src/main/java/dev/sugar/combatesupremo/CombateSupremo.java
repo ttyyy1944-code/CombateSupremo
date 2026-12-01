@@ -25,6 +25,7 @@ import net.minecraft.world.item.equipment.trim.TrimPatterns;
 
 public final class CombateSupremo implements ModInitializer {
     public static final String MOD_ID = "combatesupremo";
+    public static Item IMPULSE_HOOK;
 
     public static final ResourceKey<CreativeModeTab> COMBAT_TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
@@ -33,6 +34,9 @@ public final class CombateSupremo implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        IMPULSE_HOOK = Registry.register(BuiltInRegistries.ITEM,
+                Identifier.fromNamespaceAndPath(MOD_ID, "impulse_hook"),
+                new HookBoostItem(new Item.Properties().stacksTo(1)));
         KitCommands.register();
         CreativeModeTab combatTab = FabricItemGroup.builder()
                 .title(Component.translatable("itemGroup.combatesupremo.combat_kit"))
@@ -85,6 +89,7 @@ public final class CombateSupremo implements ModInitializer {
                             e(Enchantments.MENDING, 1)));
                     entries.accept(new ItemStack(Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE));
                     entries.accept(new ItemStack(Items.TOTEM_OF_UNDYING));
+                    entries.accept(new ItemStack(IMPULSE_HOOK));
                 })
                 .build();
 
