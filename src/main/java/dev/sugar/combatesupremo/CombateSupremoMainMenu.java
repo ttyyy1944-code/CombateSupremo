@@ -1,7 +1,6 @@
 package dev.sugar.combatesupremo;
 
 import java.net.URI;
-import java.util.Optional;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
@@ -9,15 +8,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.client.gui.screens.OptionsScreen;
+import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 
 public final class CombateSupremoMainMenu extends Screen {
-    private static final Identifier BACKGROUND = Identifier.fromNamespaceAndPath(
-            CombateSupremo.MOD_ID, "textures/gui/main_menu.png");
     private static final String YOUTUBE_URL = "https://youtube.com/@donutlab11";
 
     public CombateSupremoMainMenu() {
@@ -86,15 +82,8 @@ public final class CombateSupremoMainMenu extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        Optional<?> texture = Minecraft.getInstance().getResourceManager().getResource(BACKGROUND);
-        if (texture.isPresent()) {
-            graphics.blit(BACKGROUND, 0, 0, this.width, this.height,
-                    0.0F, 0.0F, 1920, 1080, 1920, 1080);
-            graphics.fill(0, 0, this.width, this.height, 0x33060B18);
-        } else {
-            renderBackground(graphics, mouseX, mouseY, partialTick);
-            graphics.fill(0, 0, this.width, this.height, 0x66060B18);
-        }
+        renderBackground(graphics, mouseX, mouseY, partialTick);
+        graphics.fill(0, 0, this.width, this.height, 0x66060B18);
 
         int centerX = this.width / 2;
         graphics.drawCenteredString(this.font, Component.literal("MINECRAFT"), centerX, 24, 0xFFFFFFFF);
