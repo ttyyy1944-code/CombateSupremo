@@ -25,12 +25,17 @@ import net.minecraft.world.item.equipment.trim.TrimPatterns;
 
 public final class CombateSupremo implements ModInitializer {
     public static final String MOD_ID = "combatesupremo";
-    public static Item IMPULSE_HOOK;
 
-    public static final ResourceKey<CreativeModeTab> COMBAT_TAB_KEY = ResourceKey.create(
+    public static final ResourceKey<CreativeModeTab> ARMORS_TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(MOD_ID, "combat_kit")
+            Identifier.fromNamespaceAndPath(MOD_ID, "armors")
     );
+    public static final ResourceKey<CreativeModeTab> ITEMS_TAB_KEY = ResourceKey.create(
+            Registries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(MOD_ID, "items_weapons")
+    );
+
+    public static Item IMPULSE_HOOK;
 
     @Override
     public void onInitialize() {
@@ -38,9 +43,10 @@ public final class CombateSupremo implements ModInitializer {
                 Identifier.fromNamespaceAndPath(MOD_ID, "impulse_hook"),
                 new HookBoostItem(new Item.Properties().stacksTo(1)));
         KitCommands.register();
-        CreativeModeTab combatTab = FabricItemGroup.builder()
-                .title(Component.translatable("itemGroup.combatesupremo.combat_kit"))
-                .icon(() -> new ItemStack(Items.NETHERITE_SPEAR))
+
+        CreativeModeTab armorsTab = FabricItemGroup.builder()
+                .title(Component.translatable("itemGroup.combatesupremo.armors"))
+                .icon(() -> new ItemStack(Items.NETHERITE_CHESTPLATE))
                 .displayItems((context, entries) -> {
                     HolderLookup.RegistryLookup<Enchantment> enchantments =
                             context.holders().lookupOrThrow(Registries.ENCHANTMENT);
@@ -48,6 +54,22 @@ public final class CombateSupremo implements ModInitializer {
                             context.holders().lookupOrThrow(Registries.TRIM_MATERIAL);
                     HolderLookup.RegistryLookup<TrimPattern> trimPatterns =
                             context.holders().lookupOrThrow(Registries.TRIM_PATTERN);
+
+                    // Four ready-to-wear armor colorways. No templates or materials in this tab.
+                    addArmorSet(entries, enchantments, trimMaterials, trimPatterns, TrimMaterials.REDSTONE);
+                    addArmorSet(entries, enchantments, trimMaterials, trimPatterns, TrimMaterials.EMERALD);
+                    addArmorSet(entries, enchantments, trimMaterials, trimPatterns, TrimMaterials.LAPIS);
+                    addArmorSet(entries, enchantments, trimMaterials, trimPatterns, TrimMaterials.GOLD);
+                })
+                .build();
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ARMORS_TAB_KEY, armorsTab);
+
+        CreativeModeTab itemsTab = FabricItemGroup.builder()
+                .title(Component.translatable("itemGroup.combatesupremo.items_weapons"))
+                .icon(() -> new ItemStack(Items.NETHERITE_SPEAR))
+                .displayItems((context, entries) -> {
+                    HolderLookup.RegistryLookup<Enchantment> enchantments =
+                            context.holders().lookupOrThrow(Registries.ENCHANTMENT);
 
                     entries.accept(enchant(Items.NETHERITE_SPEAR, enchantments,
                             e(Enchantments.LUNGE, 3),
@@ -58,57 +80,70 @@ public final class CombateSupremo implements ModInitializer {
                             e(Enchantments.UNBREAKING, 3),
                             e(Enchantments.MENDING, 1)));
 
-                    entries.accept(trimArmor(enchant(Items.NETHERITE_HELMET, enchantments,
-                            e(Enchantments.PROTECTION, 4),
-                            e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)), trimMaterials, trimPatterns));
-                    entries.accept(trimArmor(enchant(Items.NETHERITE_CHESTPLATE, enchantments,
-                            e(Enchantments.PROTECTION, 4),
-                            e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)), trimMaterials, trimPatterns));
-                    entries.accept(trimArmor(enchant(Items.NETHERITE_LEGGINGS, enchantments,
-                            e(Enchantments.PROTECTION, 4),
-                            e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)), trimMaterials, trimPatterns));
-                    entries.accept(trimArmor(enchant(Items.NETHERITE_BOOTS, enchantments,
-                            e(Enchantments.PROTECTION, 4),
-                            e(Enchantments.FEATHER_FALLING, 4),
-                            e(Enchantments.DEPTH_STRIDER, 3),
-                            e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)), trimMaterials, trimPatterns));
-
-                    // Elytra retain the vanilla model and texture.
-                    entries.accept(enchant(Items.ELYTRA, enchantments,
-                            e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)));
-
-                    // Creative tab entries must each be a single-item stack.
-                    entries.accept(new ItemStack(Items.FIREWORK_ROCKET));
-                    entries.accept(enchant(Items.SHIELD, enchantments,
-                            e(Enchantments.UNBREAKING, 3),
-                            e(Enchantments.MENDING, 1)));
-                    entries.accept(new ItemStack(Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE));
-                    entries.accept(new ItemStack(Items.TOTEM_OF_UNDYING));
                     entries.accept(new ItemStack(IMPULSE_HOOK));
+                    entries.accept(enchant(Items.MACE, enchantments,
+                            e(Enchantments.DENSITY, 5),
+                            e(Enchantments.BREACH, 4),
+                            e(Enchantments.WIND_BURST, 3),
+                            e(Enchantments.UNBREAKING, 3),
+                            e(Enchantments.MENDING, 1)));
+                    entries.accept(enchant(Items.NETHERITE_SWORD, enchantments,
+                            e(Enchantments.SHARPNESS, 5),
+                            e(Enchantments.FIRE_ASPECT, 2),
+                            e(Enchantments.UNBREAKING, 3),
+                            e(Enchantments.MENDING, 1)));
+                    entries.accept(enchant(Items.ELYTRA, enchantments,
+                            e(Enchantments.UNBREAKING, 3), e(Enchantments.MENDING, 1)));
+                    entries.accept(enchant(Items.SHIELD, enchantments,
+                            e(Enchantments.UNBREAKING, 3), e(Enchantments.MENDING, 1)));
+                    entries.accept(new ItemStack(Items.WIND_CHARGE));
+                    entries.accept(new ItemStack(Items.FIREWORK_ROCKET));
+                    entries.accept(new ItemStack(Items.TOTEM_OF_UNDYING));
+                    entries.accept(new ItemStack(Items.GOLDEN_APPLE));
+                    entries.accept(new ItemStack(Items.ENDER_PEARL));
+                    entries.accept(new ItemStack(Items.OBSIDIAN));
+                    entries.accept(new ItemStack(Items.END_CRYSTAL));
+                    entries.accept(new ItemStack(Items.EXPERIENCE_BOTTLE));
                 })
                 .build();
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ITEMS_TAB_KEY, itemsTab);
+    }
 
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, COMBAT_TAB_KEY, combatTab);
+    private static void addArmorSet(
+            CreativeModeTab.Output entries,
+            HolderLookup.RegistryLookup<Enchantment> enchantments,
+            HolderLookup.RegistryLookup<TrimMaterial> trimMaterials,
+            HolderLookup.RegistryLookup<TrimPattern> trimPatterns,
+            ResourceKey<TrimMaterial> trimMaterial
+    ) {
+        entries.accept(trimArmor(enchant(Items.NETHERITE_HELMET, enchantments,
+                e(Enchantments.PROTECTION, 4), e(Enchantments.UNBREAKING, 3), e(Enchantments.MENDING, 1)),
+                trimMaterials, trimPatterns, trimMaterial));
+        entries.accept(trimArmor(enchant(Items.NETHERITE_CHESTPLATE, enchantments,
+                e(Enchantments.PROTECTION, 4), e(Enchantments.UNBREAKING, 3), e(Enchantments.MENDING, 1)),
+                trimMaterials, trimPatterns, trimMaterial));
+        entries.accept(trimArmor(enchant(Items.NETHERITE_LEGGINGS, enchantments,
+                e(Enchantments.PROTECTION, 4), e(Enchantments.UNBREAKING, 3), e(Enchantments.MENDING, 1)),
+                trimMaterials, trimPatterns, trimMaterial));
+        entries.accept(trimArmor(enchant(Items.NETHERITE_BOOTS, enchantments,
+                e(Enchantments.PROTECTION, 4), e(Enchantments.FEATHER_FALLING, 4),
+                e(Enchantments.DEPTH_STRIDER, 3), e(Enchantments.UNBREAKING, 3), e(Enchantments.MENDING, 1)),
+                trimMaterials, trimPatterns, trimMaterial));
     }
 
     private static ItemStack trimArmor(
             ItemStack stack,
             HolderLookup.RegistryLookup<TrimMaterial> trimMaterials,
-            HolderLookup.RegistryLookup<TrimPattern> trimPatterns
+            HolderLookup.RegistryLookup<TrimPattern> trimPatterns,
+            ResourceKey<TrimMaterial> materialKey
     ) {
-        Holder<TrimMaterial> redstone = trimMaterials.getOrThrow(TrimMaterials.REDSTONE);
-        Holder<TrimPattern> rib = trimPatterns.getOrThrow(TrimPatterns.SPIRE);
-        stack.set(DataComponents.TRIM, new ArmorTrim(redstone, rib));
+        Holder<TrimMaterial> material = trimMaterials.getOrThrow(materialKey);
+        Holder<TrimPattern> spire = trimPatterns.getOrThrow(TrimPatterns.SPIRE);
+        stack.set(DataComponents.TRIM, new ArmorTrim(material, spire));
         return stack;
     }
 
-    private record EnchantSpec(ResourceKey<Enchantment> key, int level) {
-    }
+    private record EnchantSpec(ResourceKey<Enchantment> key, int level) {}
 
     private static EnchantSpec e(ResourceKey<Enchantment> key, int level) {
         return new EnchantSpec(key, level);
