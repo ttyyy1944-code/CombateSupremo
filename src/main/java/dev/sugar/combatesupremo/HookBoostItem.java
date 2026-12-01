@@ -40,10 +40,9 @@ public final class HookBoostItem extends Item {
         Vec3 look = player.getLookAngle().normalize();
 
         if (level.isClientSide()) {
-            // Use the vanilla chain block directly: it always exists and cannot
-            // produce an empty Optional that crashes the client on item use.
+            // Use a vanilla iron-bars block particle for the visible tether trail.
             BlockParticleOption chainParticle =
-                    new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CHAIN.defaultBlockState());
+                    new BlockParticleOption(ParticleTypes.BLOCK, Blocks.IRON_BARS.defaultBlockState());
             Vec3 start = player.getEyePosition().add(look.scale(0.30D));
 
             for (int i = 1; i <= CHAIN_LINKS; i++) {
