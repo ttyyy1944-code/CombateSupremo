@@ -42,7 +42,9 @@ public final class HookBoostItem extends Item {
             // Use the registered chain block dynamically; avoids version-specific
             // Blocks constants while rendering actual chain block particles.
             Block chainBlock = BuiltInRegistries.BLOCK.get(
-                    Identifier.fromNamespaceAndPath("minecraft", "chain"));
+                    Identifier.fromNamespaceAndPath("minecraft", "chain"))
+                    .orElseThrow()
+                    .value();
             BlockParticleOption chainParticle =
                     new BlockParticleOption(ParticleTypes.BLOCK, chainBlock.defaultBlockState());
             Vec3 start = player.getEyePosition().add(look.scale(0.30D));
