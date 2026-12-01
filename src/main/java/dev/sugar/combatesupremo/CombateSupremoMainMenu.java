@@ -80,10 +80,20 @@ public final class CombateSupremoMainMenu extends Screen {
         }
     }
 
+    /**
+     * Draw a plain background instead of Minecraft's blur pass.
+     * Screen.render invokes this once before drawing widgets; calling it manually
+     * from render() caused the "Can only blur once per frame" crash.
+     */
+    @Override
+    protected void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        graphics.fill(0, 0, this.width, this.height, 0xFF101421);
+    }
+
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.fill(0, 0, this.width, this.height, 0x66060B18);
+        // Screen.render draws our overridden background and the buttons exactly once.
+        super.render(graphics, mouseX, mouseY, partialTick);
 
         int centerX = this.width / 2;
         graphics.drawCenteredString(this.font, Component.literal("MINECRAFT"), centerX, 24, 0xFFFFFFFF);
@@ -96,7 +106,6 @@ public final class CombateSupremoMainMenu extends Screen {
         String version = "CombateSupremo v0.1.0";
         graphics.drawString(this.font, Component.literal(version),
                 this.width - this.font.width(version) - 8, this.height - 14, 0xFFFFFFFF);
-        super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
