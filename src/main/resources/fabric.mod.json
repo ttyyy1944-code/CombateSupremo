@@ -3,13 +3,16 @@
   "id": "combatesupremo",
   "version": "${version}",
   "name": "Combate Supremo",
-  "description": "Kit de combate con lanza, élitras y pestaña creativa para Minecraft Java 1.21.11.",
+  "description": "Kit de combate con lanza, élitras y menú principal personalizado para Minecraft Java 1.21.11.",
   "authors": ["ttyyy1944-code"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": [
       "dev.sugar.combatesupremo.CombateSupremo"
+    ],
+    "client": [
+      "dev.sugar.combatesupremo.CombateSupremoClient"
     ]
   },
   "depends": {
@@ -17,5 +20,8 @@
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": ">=0.141.6"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }
