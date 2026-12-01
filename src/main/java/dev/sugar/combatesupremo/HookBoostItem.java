@@ -15,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -39,14 +40,10 @@ public final class HookBoostItem extends Item {
         Vec3 look = player.getLookAngle().normalize();
 
         if (level.isClientSide()) {
-            // Use the registered chain block dynamically; avoids version-specific
-            // Blocks constants while rendering actual chain block particles.
-            Block chainBlock = BuiltInRegistries.BLOCK.get(
-                    Identifier.fromNamespaceAndPath("minecraft", "chain"))
-                    .orElseThrow()
-                    .value();
+            // Use the vanilla chain block directly: it always exists and cannot
+            // produce an empty Optional that crashes the client on item use.
             BlockParticleOption chainParticle =
-                    new BlockParticleOption(ParticleTypes.BLOCK, chainBlock.defaultBlockState());
+                    new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CHAIN.defaultBlockState());
             Vec3 start = player.getEyePosition().add(look.scale(0.30D));
 
             for (int i = 1; i <= CHAIN_LINKS; i++) {
