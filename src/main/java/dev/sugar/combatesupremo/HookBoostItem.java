@@ -41,10 +41,11 @@ public final class HookBoostItem extends Item {
         Vec3 direction = player.getLookAngle().normalize();
 
         if (level.isClientSide()) {
-            // Use the chain block's own particles so the tether reads as chains,
-            // not iron-bar debris. Draw it in the direction the player is aiming.
+            // Use metallic iron-bar block particles as chain-link debris. Minecraft's
+            // 1.21.11 mappings do not expose Blocks.CHAIN. Draw the trail
+            // in the direction the player is aiming.
             BlockParticleOption chainParticle =
-                    new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CHAIN.defaultBlockState());
+                    new BlockParticleOption(ParticleTypes.BLOCK, Blocks.IRON_BARS.defaultBlockState());
             Vec3 start = player.getEyePosition().add(direction.scale(0.35D));
 
             for (int i = 1; i <= CHAIN_LINKS; i++) {
